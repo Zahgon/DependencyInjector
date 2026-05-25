@@ -1,7 +1,6 @@
 package ch.jalu.injector.handlers.instantiation;
 
 import ch.jalu.injector.context.ObjectIdentifier;
-
 import java.util.List;
 
 /**
@@ -39,6 +38,6 @@ public interface Resolution<T> {
      * @return true if a newly created object will be returned, false if the object already exists
      */
     default boolean isInstantiation() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

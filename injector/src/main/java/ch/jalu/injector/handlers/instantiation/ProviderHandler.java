@@ -6,14 +6,12 @@ import ch.jalu.injector.exceptions.InjectorException;
 import ch.jalu.injector.handlers.Handler;
 import ch.jalu.injector.utils.InjectorUtils;
 import ch.jalu.injector.utils.ReflectionUtils;
-
 import javax.annotation.Nullable;
 import javax.inject.Provider;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
 import static ch.jalu.injector.context.StandardResolutionType.SINGLETON;
 import static ch.jalu.injector.utils.InjectorUtils.checkArgument;
 
@@ -27,22 +25,17 @@ public class ProviderHandler implements Handler {
 
     @Override
     public <T> void onProvider(Class<T> clazz, Provider<? extends T> provider) {
-        checkArgument(!providers.containsKey(clazz), "Provider already registered for " + clazz);
-        providers.put(clazz, new InstantiationByProvider<>(provider));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T, P extends Provider<? extends T>> void onProviderClass(Class<T> clazz, Class<P> providerClass) {
-        checkArgument(!providers.containsKey(clazz), "Provider already registered for " + clazz);
-        providers.put(clazz, new InstantiationByProviderClass<>(providerClass));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Resolution<?> resolve(ResolutionContext context) {
-        if (Provider.class.equals(context.getIdentifier().getTypeAsClass())) {
-            return handleProviderRequest(context);
-        }
-        return providers.get(context.getIdentifier().getTypeAsClass());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Nullable
@@ -67,7 +60,6 @@ public class ProviderHandler implements Handler {
     private interface ProviderBasedInstantiation<T> extends Resolution<T> {
 
         Resolution<Provider<? extends T>> createProviderResolution();
-
     }
 
     /**
@@ -76,6 +68,7 @@ public class ProviderHandler implements Handler {
      * @param <T> the object type
      */
     private static final class InstantiationByProvider<T> implements ProviderBasedInstantiation<T> {
+
         private final Provider<? extends T> provider;
 
         InstantiationByProvider(Provider<? extends T> provider) {
@@ -84,23 +77,22 @@ public class ProviderHandler implements Handler {
 
         @Override
         public List<ObjectIdentifier> getDependencies() {
-            return Collections.emptyList();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public T instantiateWith(Object... values) {
-            InjectorUtils.checkArgument(values.length == 0, "No dependencies expected");
-            return provider.get();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isInstantiation() {
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Resolution<Provider<? extends T>> createProviderResolution() {
-            return new SimpleResolution<>(provider);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -110,6 +102,7 @@ public class ProviderHandler implements Handler {
      * @param <T> the object type
      */
     private static final class InstantiationByProviderClass<T> implements ProviderBasedInstantiation<T> {
+
         private final Class<? extends Provider<? extends T>> providerClass;
 
         InstantiationByProviderClass(Class<? extends Provider<? extends T>> providerClass) {
@@ -118,42 +111,23 @@ public class ProviderHandler implements Handler {
 
         @Override
         public List<ObjectIdentifier> getDependencies() {
-            return Collections.singletonList(new ObjectIdentifier(SINGLETON, providerClass));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         @SuppressWarnings("unchecked")
         public T instantiateWith(Object... values) {
-            InjectorUtils.checkArgument(values.length == 1 && providerClass.isInstance(values[0]),
-                "Expected one dependency of type " + providerClass);
-            return ((Provider<? extends T>) values[0]).get();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isInstantiation() {
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Resolution<Provider<? extends T>> createProviderResolution() {
-            // Workaround: return an Instantiation object that takes the actual class as dependency and simply returns
-            // it as the result. This way whatever concrete class is mapped to function as Provider<T> is created as if
-            // we did injector.getSingleton(providerClass) and it gets registered as such.
-
-            return new Resolution<Provider<? extends T>>() {
-                @Override
-                public List<ObjectIdentifier> getDependencies() {
-                    return Collections.singletonList(new ObjectIdentifier(SINGLETON, providerClass));
-                }
-
-                @Override
-                @SuppressWarnings("unchecked")
-                public Provider<? extends T> instantiateWith(Object... values) {
-                    InjectorUtils.checkArgument(values.length == 1 && providerClass.isInstance(values[0]),
-                        "Expected one dependency of type " + providerClass);
-                    return (Provider<? extends T>) values[0];
-                }
-            };
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

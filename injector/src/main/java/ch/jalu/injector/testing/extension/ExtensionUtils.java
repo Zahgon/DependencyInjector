@@ -14,16 +14,14 @@ public final class ExtensionUtils {
     }
 
     public static List<Field> getAnnotatedFields(Class<?> clazz, Class<? extends Annotation> annotation) {
-        return getAnnotatedMembers(clazz, Class::getDeclaredFields, annotation);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static List<Method> getAnnotatedMethods(Class<?> clazz, Class<? extends Annotation> annotation) {
-        return getAnnotatedMembers(clazz, Class::getDeclaredMethods, annotation);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static <M extends AnnotatedElement> List<M> getAnnotatedMembers(Class<?> clazz,
-                                                                            Function<Class<?>, M[]> membersFn,
-                                                                            Class<? extends Annotation> annotation) {
+    private static <M extends AnnotatedElement> List<M> getAnnotatedMembers(Class<?> clazz, Function<Class<?>, M[]> membersFn, Class<? extends Annotation> annotation) {
         List<M> fields = new ArrayList<>();
         Class<?> currentClass = clazz;
         while (currentClass != Object.class && currentClass != null) {

@@ -8,7 +8,6 @@ import ch.jalu.injector.utils.ReflectionUtils;
 import org.junit.runners.model.FrameworkField;
 import org.junit.runners.model.Statement;
 import org.junit.runners.model.TestClass;
-
 import java.lang.reflect.Field;
 import java.util.List;
 
@@ -19,8 +18,11 @@ import java.util.List;
 public class RunDelayedInjects extends Statement {
 
     private final Statement next;
+
     private TestClass testClass;
+
     private Object target;
+
     private List<FrameworkField> fields;
 
     public RunDelayedInjects(Statement next, TestClass testClass, Object target, List<FrameworkField> fields) {
@@ -32,21 +34,7 @@ public class RunDelayedInjects extends Statement {
 
     @Override
     public void evaluate() throws Throwable {
-        Injector injector = getInjector();
-        for (FrameworkField frameworkField : fields) {
-            Field field = frameworkField.getField();
-            if (ReflectionUtils.getFieldValue(field, target) != null) {
-                throw new IllegalStateException("Field with @InjectDelayed must be null on startup. "
-                    + "Field '" + field.getName() + "' is not null");
-            }
-            Object object = injector.getSingleton(field.getType());
-            ReflectionUtils.setField(field, target, object);
-        }
-
-        this.testClass = null;
-        this.target = null;
-        this.fields = null;
-        next.evaluate();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -56,13 +44,6 @@ public class RunDelayedInjects extends Statement {
      * @return the injector used to set {@link ch.jalu.injector.testing.InjectDelayed} fields
      */
     protected Injector getInjector() {
-        List<Handler> instantiationProviders = InjectorBuilder.createInstantiationProviders("");
-        return new InjectorBuilder()
-            .addHandlers(
-                new AnnotationResolver(testClass, target),
-                new MockDependencyHandler(testClass, target),
-                new PostConstructMethodInvoker())
-            .addHandlers(instantiationProviders)
-            .create();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -6,7 +6,6 @@ import ch.jalu.injector.handlers.Handler;
 import ch.jalu.injector.handlers.instantiation.Resolution;
 import ch.jalu.injector.handlers.instantiation.SimpleResolution;
 import ch.jalu.injector.utils.InjectorUtils;
-
 import java.lang.annotation.Annotation;
 import java.util.HashMap;
 import java.util.Map;
@@ -26,21 +25,11 @@ public class SavedAnnotationsHandler implements Handler {
 
     @Override
     public Resolution<?> resolve(ResolutionContext context) {
-        Object o;
-        for (Annotation annotation : context.getIdentifier().getAnnotations()) {
-            if ((o = storedValues.get(annotation.annotationType())) != null) {
-                return new SimpleResolution<>(o);
-            }
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onAnnotation(Class<? extends Annotation> annotation, Object object) {
-        InjectorUtils.checkNotNull(object, "Object may not be null");
-        if (storedValues.containsKey(annotation)) {
-            throw new InjectorException("Value already registered for @" + annotation.getSimpleName());
-        }
-        storedValues.put(annotation, object);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

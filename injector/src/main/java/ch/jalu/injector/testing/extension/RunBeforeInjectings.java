@@ -2,7 +2,6 @@ package ch.jalu.injector.testing.extension;
 
 import ch.jalu.injector.testing.BeforeInjecting;
 import ch.jalu.injector.utils.ReflectionUtils;
-
 import java.lang.reflect.Method;
 
 /**
@@ -19,8 +18,6 @@ public class RunBeforeInjectings {
     }
 
     public void evaluate() {
-        for (Method method : ExtensionUtils.getAnnotatedMethods(target.getClass(), BeforeInjecting.class)) {
-            ReflectionUtils.invokeMethod(method, target);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

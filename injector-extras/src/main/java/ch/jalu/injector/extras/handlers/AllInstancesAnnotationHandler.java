@@ -10,7 +10,6 @@ import ch.jalu.injector.handlers.instantiation.Resolution;
 import ch.jalu.injector.utils.InjectorUtils;
 import ch.jalu.injector.utils.ReflectionUtils;
 import org.reflections.Reflections;
-
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
@@ -34,34 +33,18 @@ public class AllInstancesAnnotationHandler extends TypeSafeAnnotationHandler<All
 
     @Override
     protected Class<AllInstances> getAnnotationType() {
-        return AllInstances.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Resolution<?> resolveValueSafely(ResolutionContext context, AllInstances annotation) {
-        // The raw type, e.g. List or array
-        final Class<?> rawType = context.getIdentifier().getTypeAsClass();
-        // The type of the collection, e.g. String for List<String> or String[]
-        final Class genericType = ReflectionUtils.getCollectionType(rawType, context.getIdentifier().getType());
-
-        if (genericType == null) {
-            throw new InjectorException("Unsupported dependency of type '" + rawType
-                + "' annotated with @AllInstances. (Or did you forget the generic type?)");
-        }
-
-        @SuppressWarnings("unchecked")
-        Set<Class<?>> subTypes = reflections.getSubTypesOf(genericType);
-        ResolutionType resolutionType = context.getIdentifier().getResolutionType();
-        List<ObjectIdentifier> dependencies = subTypes.stream()
-            .filter(InjectorUtils::canInstantiate)
-            .map(clazz -> new ObjectIdentifier(resolutionType, clazz))
-            .collect(Collectors.toList());
-        return new AllInstancesInstantiation(rawType, dependencies);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final class AllInstancesInstantiation implements Resolution<Object> {
 
         private final Class<?> rawCollectionType;
+
         private final List<ObjectIdentifier> dependencies;
 
         AllInstancesInstantiation(Class<?> rawCollectionType, List<ObjectIdentifier> dependencies) {
@@ -71,19 +54,17 @@ public class AllInstancesAnnotationHandler extends TypeSafeAnnotationHandler<All
 
         @Override
         public List<ObjectIdentifier> getDependencies() {
-            return dependencies;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Object instantiateWith(Object... values) {
-            // TODO: Revise signature -> creating a Set that will potentially be converted back to an array...
-            Set<Object> objects = new HashSet<>(Arrays.asList(values));
-            return ReflectionUtils.toSuitableCollectionType(rawCollectionType, objects);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isInstantiation() {
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

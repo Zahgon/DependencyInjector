@@ -14,6 +14,7 @@ import org.mockito.Mockito;
 public class DelayedInjectionRunnerValidator extends RunListener {
 
     private final RunNotifier notifier;
+
     private final TestClass testClass;
 
     public DelayedInjectionRunnerValidator(RunNotifier notifier, TestClass testClass) {
@@ -23,14 +24,6 @@ public class DelayedInjectionRunnerValidator extends RunListener {
 
     @Override
     public void testFinished(Description description) throws Exception {
-        try {
-            Mockito.validateMockitoUsage();
-            if (!testClass.getAnnotatedFields(InjectMocks.class).isEmpty()) {
-                throw new IllegalStateException("Do not use @InjectMocks with the DelayedInjectionRunner:"
-                    + " use @InjectDelayed or change runner");
-            }
-        } catch (Exception e) {
-            notifier.fireTestFailure(new Failure(description, e));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

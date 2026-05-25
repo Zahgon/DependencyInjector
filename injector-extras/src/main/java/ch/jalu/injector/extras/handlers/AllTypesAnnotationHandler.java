@@ -8,7 +8,6 @@ import ch.jalu.injector.handlers.instantiation.SimpleResolution;
 import ch.jalu.injector.utils.InjectorUtils;
 import ch.jalu.injector.utils.ReflectionUtils;
 import org.reflections.Reflections;
-
 import java.util.Set;
 
 /**
@@ -28,15 +27,11 @@ public class AllTypesAnnotationHandler extends TypeSafeAnnotationHandler<AllType
 
     @Override
     protected Class<AllTypes> getAnnotationType() {
-        return AllTypes.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Resolution<?> resolveValueSafely(ResolutionContext context, AllTypes annotation) {
-        InjectorUtils.checkNotNull(annotation.value(), "Annotation value may not be null");
-        Set<?> subTypes = reflections.getSubTypesOf(annotation.value());
-
-        Class<?> rawType = context.getIdentifier().getTypeAsClass();
-        return new SimpleResolution<>(ReflectionUtils.toSuitableCollectionType(rawType, subTypes));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -2,7 +2,6 @@ package ch.jalu.injector.testing.extension;
 
 import org.mockito.InjectMocks;
 import org.mockito.Mockito;
-
 import static ch.jalu.injector.testing.extension.ExtensionUtils.getAnnotatedFields;
 
 /**
@@ -17,10 +16,6 @@ public class DelayedInjectionRunnerValidator {
     }
 
     public void testFinished() {
-        Mockito.validateMockitoUsage();
-        if (!getAnnotatedFields(testClass, InjectMocks.class).isEmpty()) {
-            throw new IllegalStateException("Do not use @InjectMocks with the DelayedInjectionRunner:"
-                + " use @InjectDelayed or change runner");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

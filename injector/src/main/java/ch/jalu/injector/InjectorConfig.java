@@ -2,7 +2,6 @@ package ch.jalu.injector;
 
 import ch.jalu.injector.handlers.Handler;
 import ch.jalu.injector.utils.InjectorUtils;
-
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -21,11 +20,10 @@ public class InjectorConfig {
     }
 
     public void addHandlers(Collection<? extends Handler> handlers) {
-        InjectorUtils.checkNotNull(handlers, null);
-        this.handlers.addAll(handlers);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<Handler> getHandlers() {
-        return handlers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

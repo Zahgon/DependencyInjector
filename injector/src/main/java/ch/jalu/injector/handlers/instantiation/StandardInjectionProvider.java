@@ -2,7 +2,6 @@ package ch.jalu.injector.handlers.instantiation;
 
 import ch.jalu.injector.exceptions.InjectorException;
 import ch.jalu.injector.utils.ReflectionUtils;
-
 import javax.annotation.Nullable;
 import javax.inject.Inject;
 import java.lang.reflect.Constructor;
@@ -34,20 +33,12 @@ public class StandardInjectionProvider extends DirectInstantiationProvider {
 
     @Override
     public <T> Resolution<T> safeGet(Class<T> clazz) {
-        Constructor<T> constructor = getInjectionConstructor(clazz);
-        if (constructor == null) {
-            return null;
-        }
-
-        List<Field> fields = getFieldsToInject(clazz);
-        validateInjection(clazz, constructor, fields);
-        return new StandardInjection<>(constructor, fields);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // -------------
     // Constructors
     // -------------
-
     /**
      * Returns the constructor to be used for injection. Throws an exception if there
      * are multiple {@code @Inject} constructors.
@@ -58,26 +49,7 @@ public class StandardInjectionProvider extends DirectInstantiationProvider {
      */
     @Nullable
     protected <T> Constructor<T> getInjectionConstructor(Class<T> clazz) {
-        Constructor<?>[] constructors = clazz.getDeclaredConstructors();
-        if (constructors.length == 1 && isSuitableNoArgsConstructor(constructors[0])) {
-            return (Constructor<T>) constructors[0];
-        }
-
-        Constructor<?> matchingConstructor = null;
-        for (Constructor<?> constructor : constructors) {
-            if (constructor.isAnnotationPresent(Inject.class)) {
-                if (matchingConstructor != null) {
-                    throw new InjectorException("Class '" + clazz + "' may not have multiple @Inject constructors");
-                }
-                matchingConstructor = constructor;
-            }
-        }
-
-        if (matchingConstructor == null) {
-            // Compatibility: If a class has at least one field with @Inject, take a non-public no-args constructor
-            return getNoArgsConstructorIfHasInjectField(clazz);
-        }
-        return (Constructor<T>) matchingConstructor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static boolean isSuitableNoArgsConstructor(Constructor<?> c) {
@@ -105,7 +77,6 @@ public class StandardInjectionProvider extends DirectInstantiationProvider {
     // ------------
     // Fields
     // ------------
-
     /**
      * Returns the fields in the class and its parents that should be injected.
      *
@@ -113,23 +84,12 @@ public class StandardInjectionProvider extends DirectInstantiationProvider {
      * @return the fields to inject
      */
     protected List<Field> getFieldsToInject(Class<?> clazz) {
-        List<Field> fields = new LinkedList<>();
-        Class<?> currentClass = clazz;
-        while (currentClass != null) {
-            for (Field f : ReflectionUtils.safeGetDeclaredFields(currentClass)) {
-                if (f.isAnnotationPresent(Inject.class)) {
-                    fields.add(f);
-                }
-            }
-            currentClass = currentClass.getSuperclass();
-        }
-        return fields;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // ------------
     // Validation
     // ------------
-
     /**
      * Assures that the class and the members relevant for the instantiation form a valid combination.
      *
@@ -138,8 +98,7 @@ public class StandardInjectionProvider extends DirectInstantiationProvider {
      * @param fields the fields to inject
      */
     protected void validateInjection(Class<?> clazz, Constructor<?> constructor, List<Field> fields) {
-        validateHasNoFinalFields(fields);
-        validateHasNoInjectMethods(clazz);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void validateHasNoFinalFields(List<Field> fields) {
@@ -155,8 +114,7 @@ public class StandardInjectionProvider extends DirectInstantiationProvider {
         while (currentClass != null) {
             for (Method m : ReflectionUtils.safeGetDeclaredMethods(currentClass)) {
                 if (m.isAnnotationPresent(Inject.class)) {
-                    throw new InjectorException("@Inject on methods is not supported, but found it on '" + m
-                        + "' while trying to instantiate '" + currentClass + "'");
+                    throw new InjectorException("@Inject on methods is not supported, but found it on '" + m + "' while trying to instantiate '" + currentClass + "'");
                 }
             }
             currentClass = currentClass.getSuperclass();

@@ -11,7 +11,6 @@ import org.junit.runners.model.TestClass;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.Spy;
-
 import javax.annotation.Nullable;
 import javax.inject.Inject;
 import java.lang.annotation.Annotation;
@@ -28,7 +27,9 @@ import java.util.Set;
 public class AnnotationResolver implements Handler {
 
     private final TestClass testClass;
+
     private final Object target;
+
     private final Set<Class<? extends Annotation>> ignoredAnnotations;
 
     public AnnotationResolver(TestClass testClass, Object target) {
@@ -44,14 +45,7 @@ public class AnnotationResolver implements Handler {
 
     @Override
     public Resolution<?> resolve(ResolutionContext context) {
-        final Class<?> clazz = context.getIdentifier().getTypeAsClass();
-        for (Annotation annotation : context.getIdentifier().getAnnotations()) {
-            Object o = resolveByAnnotation(annotation.annotationType(), clazz);
-            if (o != null) {
-                return new SimpleResolution<>(o);
-            }
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Nullable

@@ -2,7 +2,6 @@ package ch.jalu.injector.context;
 
 import ch.jalu.injector.Injector;
 import ch.jalu.injector.exceptions.InjectorException;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -14,8 +13,11 @@ import java.util.List;
 public class ResolutionContext {
 
     private final Injector injector;
+
     private final ObjectIdentifier originalIdentifier;
+
     private ObjectIdentifier identifier;
+
     private List<ResolutionContext> parents = new ArrayList<>();
 
     /**
@@ -34,19 +36,19 @@ public class ResolutionContext {
      * @return the injector
      */
     public Injector getInjector() {
-        return injector;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ObjectIdentifier getOriginalIdentifier() {
-        return originalIdentifier;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ObjectIdentifier getIdentifier() {
-        return identifier;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<ResolutionContext> getParents() {
-        return parents;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -55,12 +57,7 @@ public class ResolutionContext {
      * @param identifier class to use (child class of requested class)
      */
     public void setIdentifier(ObjectIdentifier identifier) {
-        if (originalIdentifier.getTypeAsClass().isAssignableFrom(identifier.getTypeAsClass())) {
-            this.identifier = identifier;
-        } else {
-            throw new InjectorException("New mapped class '" + identifier.getTypeAsClass()
-                + "' is not a child of original class '" + originalIdentifier.getTypeAsClass() + "'");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -70,9 +67,6 @@ public class ResolutionContext {
      * @return the child context
      */
     public ResolutionContext createChildContext(ObjectIdentifier identifier) {
-        ResolutionContext child = new ResolutionContext(injector, identifier);
-        child.parents.addAll(this.parents);
-        child.parents.add(this);
-        return child;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

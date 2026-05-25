@@ -9,7 +9,6 @@ import ch.jalu.injector.handlers.instantiation.DefaultInjectionProvider;
 import ch.jalu.injector.handlers.postconstruct.PostConstructMethodInvoker;
 import ch.jalu.injector.handlers.instantiation.ProviderHandler;
 import ch.jalu.injector.utils.InjectorUtils;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
@@ -37,19 +36,7 @@ public class InjectorBuilder {
      * @see #addDefaultHandlers(String)
      */
     public static List<Handler> createDefaultHandlers(String rootPackage) {
-        InjectorUtils.checkNotNull(rootPackage, "root package may not be null");
-        return new ArrayList<>(Arrays.asList(
-            // (Annotation, Object) handler
-            new SavedAnnotationsHandler(),
-            // Provider / Factory / SingletonStore
-            new ProviderHandler(),
-            new FactoryDependencyHandler(),
-            new SingletonStoreDependencyHandler(),
-            // Instantiation provider
-            new CyclicDependenciesDetector(),
-            new DefaultInjectionProvider(rootPackage),
-            // PostConstruct
-            new PostConstructMethodInvoker()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -62,12 +49,7 @@ public class InjectorBuilder {
      * @return default instantiation providers
      */
     public static List<Handler> createInstantiationProviders(String rootPackage) {
-        InjectorUtils.checkNotNull(rootPackage, "root package may not be null");
-        return new ArrayList<>(Arrays.asList(
-            new ProviderHandler(),
-            new FactoryDependencyHandler(),
-            new SingletonStoreDependencyHandler(),
-            new DefaultInjectionProvider(rootPackage)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -81,7 +63,7 @@ public class InjectorBuilder {
      * @return the builder
      */
     public InjectorBuilder addDefaultHandlers(String rootPackage) {
-        return addHandlers(createDefaultHandlers(rootPackage));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -92,7 +74,7 @@ public class InjectorBuilder {
      * @return the builder
      */
     public InjectorBuilder addHandlers(Handler... handlers) {
-        return addHandlers(Arrays.asList(handlers));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -103,8 +85,7 @@ public class InjectorBuilder {
      * @return the builder
      */
     public InjectorBuilder addHandlers(Collection<? extends Handler> handlers) {
-        config.addHandlers(handlers);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -113,6 +94,6 @@ public class InjectorBuilder {
      * @return the injector
      */
     public Injector create() {
-        return new InjectorImpl(config);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

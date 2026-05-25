@@ -5,7 +5,6 @@ import ch.jalu.injector.exceptions.InjectorException;
 import ch.jalu.injector.handlers.Handler;
 import ch.jalu.injector.handlers.instantiation.Resolution;
 import ch.jalu.injector.utils.ReflectionUtils;
-
 import javax.annotation.Nullable;
 import javax.annotation.PostConstruct;
 import java.lang.reflect.Method;
@@ -21,12 +20,7 @@ public class PostConstructMethodInvoker implements Handler {
 
     @Override
     public <T> T postProcess(T object, ResolutionContext context, Resolution<?> resolution) {
-        Class<?> clazz = object.getClass();
-        List<Method> postConstructMethods = getPostConstructMethods(clazz);
-        for (int i = postConstructMethods.size() - 1; i >= 0; --i) {
-            ReflectionUtils.invokeMethod(postConstructMethods.get(i), object);
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static List<Method> getPostConstructMethods(Class<?> clazz) {
@@ -50,11 +44,9 @@ public class PostConstructMethodInvoker implements Handler {
                 if (postConstructMethod != null) {
                     throw new InjectorException("Multiple methods with @PostConstruct in " + clazz);
                 } else if (method.getParameterTypes().length > 0 || Modifier.isStatic(method.getModifiers())) {
-                    throw new InjectorException("@PostConstruct method may not be static or have any parameters. "
-                        + "Invalid method in " + clazz);
+                    throw new InjectorException("@PostConstruct method may not be static or have any parameters. " + "Invalid method in " + clazz);
                 } else if (method.getReturnType() != void.class) {
-                    throw new InjectorException("@PostConstruct method must have return type void. "
-                        + "Offending class: " + clazz);
+                    throw new InjectorException("@PostConstruct method must have return type void. " + "Offending class: " + clazz);
                 } else {
                     postConstructMethod = method;
                 }
@@ -62,5 +54,4 @@ public class PostConstructMethodInvoker implements Handler {
         }
         return postConstructMethod;
     }
-
 }

@@ -12,15 +12,11 @@ public class DelayedInjectionExtension implements BeforeEachCallback, AfterAllCa
 
     @Override
     public void beforeEach(ExtensionContext context) {
-        Object instance = context.getRequiredTestInstance();
-        MockitoAnnotations.initMocks(instance);
-
-        new RunBeforeInjectings(instance).evaluate();
-        new RunDelayedInjects(instance).evaluate();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void afterAll(ExtensionContext context) {
-        new DelayedInjectionRunnerValidator(context.getRequiredTestClass()).testFinished();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

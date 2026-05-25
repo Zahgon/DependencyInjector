@@ -9,7 +9,6 @@ import ch.jalu.injector.utils.ReflectionUtils;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.Spy;
-
 import javax.inject.Inject;
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Field;
@@ -17,7 +16,6 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
-
 import static ch.jalu.injector.testing.extension.ExtensionUtils.getAnnotatedFields;
 
 /**
@@ -27,6 +25,7 @@ import static ch.jalu.injector.testing.extension.ExtensionUtils.getAnnotatedFiel
 public class AnnotationResolver implements Handler {
 
     private final Object target;
+
     private final Set<Class<? extends Annotation>> ignoredAnnotations;
 
     public AnnotationResolver(Object target) {
@@ -41,14 +40,7 @@ public class AnnotationResolver implements Handler {
 
     @Override
     public Resolution<?> resolve(ResolutionContext context) {
-        final Class<?> clazz = context.getIdentifier().getTypeAsClass();
-        for (Annotation annotation : context.getIdentifier().getAnnotations()) {
-            Object o = resolveByAnnotation(annotation.annotationType(), clazz);
-            if (o != null) {
-                return new SimpleResolution<>(o);
-            }
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Object resolveByAnnotation(Class<? extends Annotation> annotation, Class<?> type) {
@@ -61,6 +53,4 @@ public class AnnotationResolver implements Handler {
         }
         return null;
     }
-
-
 }

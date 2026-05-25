@@ -4,7 +4,6 @@ import ch.jalu.injector.annotations.NoFieldScan;
 import ch.jalu.injector.annotations.NoMethodScan;
 import ch.jalu.injector.exceptions.InjectorException;
 import ch.jalu.injector.exceptions.InjectorReflectionException;
-
 import javax.annotation.Nullable;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
@@ -33,13 +32,7 @@ public final class ReflectionUtils {
      * @return the field's value
      */
     public static Object getFieldValue(Field field, Object instance) {
-        field.setAccessible(true);
-        try {
-            return field.get(instance);
-        } catch (IllegalAccessException | IllegalArgumentException e) {
-            throw new InjectorReflectionException(
-                "Could not get value of field '" + field.getName() + "' for " + instance, e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -50,13 +43,7 @@ public final class ReflectionUtils {
      * @param value the value to set
      */
     public static void setField(Field field, Object instance, Object value) {
-        field.setAccessible(true);
-        try {
-            field.set(instance, value);
-        } catch (IllegalAccessException | IllegalArgumentException e) {
-            throw new InjectorReflectionException(
-                "Could not set field '" + field.getName() + "' for " + instance, e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -68,13 +55,7 @@ public final class ReflectionUtils {
      * @return the returned value from the method invocation
      */
     public static Object invokeMethod(Method method, Object instance, Object... parameters) {
-        method.setAccessible(true);
-        try {
-            return method.invoke(instance, parameters);
-        } catch (InvocationTargetException | IllegalAccessException e) {
-            throw new InjectorReflectionException(
-                "Could not invoke method '" + method.getName() + "' for " + instance, e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -86,13 +67,7 @@ public final class ReflectionUtils {
      * @return the instantiated object
      */
     public static <T> T newInstance(Constructor<T> constructor, Object... parameters) {
-        constructor.setAccessible(true);
-        try {
-            return constructor.newInstance(parameters);
-        } catch (IllegalAccessException | InstantiationException | InvocationTargetException e) {
-            throw new InjectorReflectionException("Could not invoke constructor of class '"
-                    + constructor.getDeclaringClass() + "'", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -103,13 +78,7 @@ public final class ReflectionUtils {
      */
     @Nullable
     public static Class<?> getGenericType(@Nullable Type genericType) {
-        if (genericType != null && genericType instanceof ParameterizedType) {
-            Type[] types = ((ParameterizedType) genericType).getActualTypeArguments();
-            if (types.length > 0 && types[0] instanceof Class<?>) {
-                return (Class<?>) types[0];
-            }
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -121,12 +90,7 @@ public final class ReflectionUtils {
      */
     @Nullable
     public static Class<?> getCollectionType(Class<?> mainType, @Nullable Type genericType) {
-        if (mainType.isArray()) {
-            return mainType.getComponentType();
-        } else if (Iterable.class.isAssignableFrom(mainType)) {
-            return getGenericType(genericType);
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -140,17 +104,7 @@ public final class ReflectionUtils {
      * @return result set as suitable collection type
      */
     public static <T> Object toSuitableCollectionType(Class<?> rawType, Set<T> result) {
-        if (rawType.isArray()) {
-            @SuppressWarnings("unchecked")
-            Class<T[]> arrayClass = (Class<T[]>) rawType;
-            return Arrays.copyOf(result.toArray(), result.size(), arrayClass);
-        } else if (rawType.isAssignableFrom(Set.class)) {
-            return result;
-        } else if (rawType.isAssignableFrom(List.class)) {
-            return new ArrayList<>(result);
-        }
-        throw new InjectorException("Cannot convert @AllTypes result to '" + rawType + "'. "
-            + "Supported: Set, List, or any supertype thereof, and array");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -160,9 +114,7 @@ public final class ReflectionUtils {
      * @return the class's methods or empty array if methods should not be scanned
      */
     public static Method[] safeGetDeclaredMethods(Class<?> clazz) {
-        return clazz.isAnnotationPresent(NoMethodScan.class)
-            ? new Method[0]
-            : clazz.getDeclaredMethods();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -172,8 +124,6 @@ public final class ReflectionUtils {
      * @return the class's fields or empty array if fields should not be scanned
      */
     public static Field[] safeGetDeclaredFields(Class<?> clazz) {
-        return clazz.isAnnotationPresent(NoFieldScan.class)
-            ? new Field[0]
-            : clazz.getDeclaredFields();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

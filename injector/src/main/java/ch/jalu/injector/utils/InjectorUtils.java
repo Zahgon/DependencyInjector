@@ -1,7 +1,6 @@
 package ch.jalu.injector.utils;
 
 import ch.jalu.injector.exceptions.InjectorException;
-
 import javax.annotation.Nullable;
 import java.lang.reflect.Modifier;
 
@@ -14,21 +13,16 @@ public final class InjectorUtils {
     }
 
     public static void checkNotNull(Object o) {
-        checkNotNull(o, "Object may not be null");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void checkNotNull(Object o, String errorMessage) {
-        if (o == null) {
-            throw new InjectorException(errorMessage);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SafeVarargs
     public static <T> void checkNoNullValues(T... arr) {
-        checkNotNull(arr);
-        for (Object o : arr) {
-            checkNotNull(o);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -38,33 +32,23 @@ public final class InjectorUtils {
      * @return true if at least one entry is null, false otherwise
      */
     public static boolean containsNullValue(Object... arr) {
-        for (Object o : arr) {
-            if (o == null) {
-                return true;
-            }
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void checkArgument(boolean expression, String errorMessage) {
-        if (!expression) {
-            throw new InjectorException(errorMessage);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void rethrowException(Exception e) throws InjectorException {
-        throw (e instanceof InjectorException)
-                ? (InjectorException) e
-                : new InjectorException("An error occurred (see cause)", e);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Nullable
     public static <T> T firstNotNull(T obj1, T obj2) {
-        return obj1 == null ? obj2 : obj1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static boolean canInstantiate(Class<?> clazz) {
-        return !clazz.isEnum() && !clazz.isInterface() && !clazz.isArray()
-            && !Modifier.isAbstract(clazz.getModifiers());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

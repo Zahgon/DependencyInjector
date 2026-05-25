@@ -5,7 +5,6 @@ import ch.jalu.injector.context.ResolutionContext;
 import ch.jalu.injector.exceptions.InjectorException;
 import ch.jalu.injector.handlers.Handler;
 import ch.jalu.injector.handlers.instantiation.Resolution;
-
 import javax.annotation.Nullable;
 import java.lang.reflect.Type;
 import java.util.HashSet;
@@ -21,13 +20,7 @@ public class CyclicDependenciesDetector implements Handler {
 
     @Override
     public Resolution<?> resolve(ResolutionContext context) {
-        ObjectIdentifier duplicateIdentifier = findRepeatedIdentifier(context);
-        if (duplicateIdentifier != null) {
-            String traversalList = buildParentsList(context);
-            throw new InjectorException("Found cyclic dependency' - already traversed '" + duplicateIdentifier
-                + "' (full traversal list: " + traversalList + " -> " + context.getIdentifier() + ")");
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Nullable
@@ -43,8 +36,6 @@ public class CyclicDependenciesDetector implements Handler {
     }
 
     private static String buildParentsList(ResolutionContext context) {
-        return context.getParents().stream()
-            .map(ctx -> ctx.getIdentifier().getType().getTypeName())
-            .collect(Collectors.joining(" -> "));
+        return context.getParents().stream().map(ctx -> ctx.getIdentifier().getType().getTypeName()).collect(Collectors.joining(" -> "));
     }
 }

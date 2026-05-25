@@ -2,7 +2,6 @@ package ch.jalu.injector.handlers;
 
 import ch.jalu.injector.context.ResolutionContext;
 import ch.jalu.injector.handlers.instantiation.Resolution;
-
 import javax.annotation.Nullable;
 import javax.inject.Provider;
 import java.lang.annotation.Annotation;
@@ -29,7 +28,7 @@ public interface Handler {
      */
     @Nullable
     default Resolution<?> resolve(ResolutionContext context) throws Exception {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -44,7 +43,7 @@ public interface Handler {
      */
     @Nullable
     default <T> T postProcess(T object, ResolutionContext context, Resolution<?> resolution) throws Exception {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -55,6 +54,7 @@ public interface Handler {
      * @throws Exception for failed validations
      */
     default void onAnnotation(Class<? extends Annotation> annotationType, @Nullable Object object) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -66,6 +66,7 @@ public interface Handler {
      * @throws Exception for unsuccessful validation, etc.
      */
     default <T> void onProvider(Class<T> clazz, Provider<? extends T> provider) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -77,7 +78,7 @@ public interface Handler {
      * @param <P> the provider class's type
      * @throws Exception for unsuccessful validation, etc.
      */
-    default <T, P extends Provider<? extends T>> void onProviderClass(Class<T> clazz,
-                                                                      Class<P> providerClass) throws Exception {
+    default <T, P extends Provider<? extends T>> void onProviderClass(Class<T> clazz, Class<P> providerClass) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

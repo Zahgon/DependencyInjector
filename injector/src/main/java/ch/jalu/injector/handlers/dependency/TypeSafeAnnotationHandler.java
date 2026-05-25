@@ -3,7 +3,6 @@ package ch.jalu.injector.handlers.dependency;
 import ch.jalu.injector.context.ResolutionContext;
 import ch.jalu.injector.handlers.Handler;
 import ch.jalu.injector.handlers.instantiation.Resolution;
-
 import javax.annotation.Nullable;
 import java.lang.annotation.Annotation;
 
@@ -15,13 +14,7 @@ public abstract class TypeSafeAnnotationHandler<T extends Annotation> implements
 
     @Override
     public final Resolution<?> resolve(ResolutionContext context) throws Exception {
-        final Class<T> type = getAnnotationType();
-        for (Annotation annotation : context.getIdentifier().getAnnotations()) {
-            if (type.isInstance(annotation)) {
-                return resolveValueSafely(context, type.cast(annotation));
-            }
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

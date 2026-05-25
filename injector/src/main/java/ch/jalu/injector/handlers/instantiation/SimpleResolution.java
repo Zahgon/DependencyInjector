@@ -1,7 +1,6 @@
 package ch.jalu.injector.handlers.instantiation;
 
 import ch.jalu.injector.context.ObjectIdentifier;
-
 import java.util.Collections;
 import java.util.List;
 
@@ -18,11 +17,11 @@ public class SimpleResolution<T> implements Resolution<T> {
 
     @Override
     public List<ObjectIdentifier> getDependencies() {
-        return Collections.emptyList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T instantiateWith(Object... values) {
-        return object;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

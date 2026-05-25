@@ -6,7 +6,6 @@ import ch.jalu.injector.handlers.Handler;
 import ch.jalu.injector.handlers.postconstruct.PostConstructMethodInvoker;
 import ch.jalu.injector.testing.InjectDelayed;
 import ch.jalu.injector.utils.ReflectionUtils;
-
 import java.lang.reflect.Field;
 import java.util.List;
 
@@ -23,15 +22,7 @@ public class RunDelayedInjects {
     }
 
     public void evaluate() {
-        Injector injector = getInjector();
-        for (Field field : ExtensionUtils.getAnnotatedFields(target.getClass(), InjectDelayed.class)) {
-            if (ReflectionUtils.getFieldValue(field, target) != null) {
-                throw new IllegalStateException("Field with @InjectDelayed must be null on startup. "
-                    + "Field '" + field.getName() + "' is not null");
-            }
-            Object object = injector.getSingleton(field.getType());
-            ReflectionUtils.setField(field, target, object);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -41,13 +32,6 @@ public class RunDelayedInjects {
      * @return the injector used to set {@link ch.jalu.injector.testing.InjectDelayed} fields
      */
     protected Injector getInjector() {
-        List<Handler> instantiationProviders = InjectorBuilder.createInstantiationProviders("");
-        return new InjectorBuilder()
-            .addHandlers(
-                new AnnotationResolver(target),
-                new MockDependencyHandler(target),
-                new PostConstructMethodInvoker())
-            .addHandlers(instantiationProviders)
-            .create();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

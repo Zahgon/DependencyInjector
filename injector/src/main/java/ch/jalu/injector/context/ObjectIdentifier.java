@@ -1,7 +1,6 @@
 package ch.jalu.injector.context;
 
 import ch.jalu.injector.exceptions.InjectorException;
-
 import java.lang.annotation.Annotation;
 import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.Type;
@@ -14,7 +13,9 @@ import java.util.List;
 public class ObjectIdentifier {
 
     private final ResolutionType resolutionType;
+
     private final Type type;
+
     private final List<Annotation> annotations;
 
     public ObjectIdentifier(ResolutionType resolutionType, Type type, Annotation... annotations) {
@@ -27,7 +28,7 @@ public class ObjectIdentifier {
      * @return the resolution type (scope) requested for the object
      */
     public ResolutionType getResolutionType() {
-        return resolutionType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -44,7 +45,7 @@ public class ObjectIdentifier {
      * @return the type
      */
     public Type getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -55,26 +56,15 @@ public class ObjectIdentifier {
      * @return the type as class
      */
     public Class<?> getTypeAsClass() {
-        if (type instanceof Class<?>) {
-            return (Class<?>) type;
-        } else if (type instanceof ParameterizedType) {
-            Type rawType = ((ParameterizedType) type).getRawType();
-            if (rawType instanceof Class<?>) {
-                return (Class<?>) rawType;
-            } else {
-                throw new InjectorException("Parameterized type '" + type + "' does not have a Class as its raw type");
-            }
-        }
-        throw new InjectorException("Unknown type '" + type + "' (" + type.getClass()
-            + ") cannot be converted to Class");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<Annotation> getAnnotations() {
-        return annotations;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "ObjId[type=" + type + ", annotations=" + annotations + "]";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

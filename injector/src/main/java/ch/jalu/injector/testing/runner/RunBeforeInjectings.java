@@ -3,7 +3,6 @@ package ch.jalu.injector.testing.runner;
 import ch.jalu.injector.utils.ReflectionUtils;
 import org.junit.runners.model.FrameworkMethod;
 import org.junit.runners.model.Statement;
-
 import java.util.List;
 
 /**
@@ -14,7 +13,9 @@ import java.util.List;
 public class RunBeforeInjectings extends Statement {
 
     private final Statement next;
+
     private final List<FrameworkMethod> beforeInjectings;
+
     private final Object target;
 
     public RunBeforeInjectings(Statement next, List<FrameworkMethod> beforeInjectings, Object target) {
@@ -25,9 +26,6 @@ public class RunBeforeInjectings extends Statement {
 
     @Override
     public void evaluate() throws Throwable {
-        for (FrameworkMethod method : beforeInjectings) {
-            ReflectionUtils.invokeMethod(method.getMethod(), target);
-        }
-        next.evaluate();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

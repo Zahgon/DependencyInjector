@@ -3,7 +3,6 @@ package ch.jalu.injector.handlers.instantiation;
 import ch.jalu.injector.context.ResolutionContext;
 import ch.jalu.injector.context.StandardResolutionType;
 import ch.jalu.injector.handlers.Handler;
-
 import javax.annotation.Nullable;
 import java.lang.ref.WeakReference;
 import java.util.Map;
@@ -20,16 +19,12 @@ public class InstantiationCache implements Handler {
 
     @Override
     public Resolution<?> resolve(ResolutionContext context) {
-        return getInstantiation(context);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T postProcess(T object, ResolutionContext context, Resolution<?> resolution) {
-        if (shouldCacheMethod(context) && getInstantiation(context) == null) {
-            // TODO #48: Refine this to go over the entire object identifier
-            entries.put(context.getIdentifier().getTypeAsClass(), new WeakReference<>(resolution));
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Nullable
@@ -46,6 +41,6 @@ public class InstantiationCache implements Handler {
      * @return true to cache the instantiation method, false otherwise
      */
     protected boolean shouldCacheMethod(ResolutionContext context) {
-        return context.getIdentifier().getResolutionType() == StandardResolutionType.REQUEST_SCOPED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

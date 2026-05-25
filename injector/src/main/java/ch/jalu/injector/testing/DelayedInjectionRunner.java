@@ -10,7 +10,6 @@ import org.junit.runners.model.FrameworkMethod;
 import org.junit.runners.model.InitializationError;
 import org.junit.runners.model.Statement;
 import org.mockito.MockitoAnnotations;
-
 import java.util.List;
 
 /**
@@ -41,32 +40,18 @@ public class DelayedInjectionRunner extends BlockJUnit4ClassRunner {
 
     @Override
     public Statement withBefores(FrameworkMethod method, Object target, Statement statement) {
-        // Initialize all Mockito annotations
-        MockitoAnnotations.initMocks(target);
-
-        // Call chain normally: let parent handle @Before methods.
-        // Note that the chain of statements will be run from the end to the start,
-        // so @Before will be run AFTER our custom statements below
-        statement = super.withBefores(method, target, statement);
-
-        // Add support for @BeforeInjecting and @InjectDelayed (again, reverse order)
-        statement = withDelayedInjects(target, statement);
-        return withBeforeInjectings(target, statement);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void run(final RunNotifier notifier) {
-        // add listener that validates framework usage at the end of each test
-        notifier.addListener(new DelayedInjectionRunnerValidator(notifier, getTestClass()));
-        super.run(notifier);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /* Adds a Statement to the chain if @BeforeInjecting methods are present. */
     private Statement withBeforeInjectings(Object target, Statement statement) {
         List<FrameworkMethod> beforeInjectings = getTestClass().getAnnotatedMethods(BeforeInjecting.class);
-        return beforeInjectings.isEmpty()
-            ? statement
-            : new RunBeforeInjectings(statement, beforeInjectings, target);
+        return beforeInjectings.isEmpty() ? statement : new RunBeforeInjectings(statement, beforeInjectings, target);
     }
 
     /*
@@ -75,9 +60,7 @@ public class DelayedInjectionRunner extends BlockJUnit4ClassRunner {
      */
     private Statement withDelayedInjects(Object target, Statement statement) {
         List<FrameworkField> delayedFields = getTestClass().getAnnotatedFields(InjectDelayed.class);
-        return delayedFields.isEmpty()
-            ? statement
-            : createDelayedInjectsStatement(target, statement, delayedFields);
+        return delayedFields.isEmpty() ? statement : createDelayedInjectsStatement(target, statement, delayedFields);
     }
 
     /**
@@ -90,8 +73,7 @@ public class DelayedInjectionRunner extends BlockJUnit4ClassRunner {
      * @param delayedFields fields annotated with {@link InjectDelayed}
      * @return the generated statement
      */
-    protected Statement createDelayedInjectsStatement(Object target, Statement statement,
-                                                      List<FrameworkField> delayedFields) {
-        return new RunDelayedInjects(statement, getTestClass(), target, delayedFields);
+    protected Statement createDelayedInjectsStatement(Object target, Statement statement, List<FrameworkField> delayedFields) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
